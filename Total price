@@ -1,0 +1,4 @@
+price_of_goods=int(input("Input price of goods: "))
+quantity=int(input("Input quantity of goods: "))
+total_price=price_of_goods*quantity
+print("The total price is ",total_price)
