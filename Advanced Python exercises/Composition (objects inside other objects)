@@ -1,0 +1,48 @@
+class Author:
+    def __init__(self, first_name, last_name, country):
+        self.first_name = first_name
+        self.last_name = last_name
+        self.country = country
+
+    def get_full_name(self):
+        return self.first_name + " " + self.last_name
+
+    def show_info(self):
+        print("Author:", self.get_full_name())
+        print("Country:", self.country)
+
+
+class Book:
+    def __init__(self, title, author, price, pages):
+        self.title = title
+        self.author = author
+        self.price = price
+        self.pages = pages
+
+    def get_author_name(self):
+        return self.author.get_full_name()
+
+    def change_price(self, new_price):
+        self.price = new_price
+
+    def show_info(self):
+        print("Book:", self.title)
+        self.author.show_info()
+        print("Price:", self.price, "MKD")
+        print("Pages:", self.pages)
+
+
+a1 = Author("J.R.R.", "Tolkien", "England")
+a2 = Author("George", "Orwell", "England")
+
+b1 = Book("The Hobbit", a1, 800, 310)
+b2 = Book("The Lord of the Rings", a1, 1200, 1178)
+b3 = Book("1984", a2, 600, 328)
+
+b3.change_price(650)
+
+b1.show_info()
+print()
+b2.show_info()
+print()
+b3.show_info()
