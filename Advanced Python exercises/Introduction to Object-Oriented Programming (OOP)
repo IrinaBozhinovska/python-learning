@@ -1,0 +1,71 @@
+class Car:
+    def __init__(self, brand, model, year):
+        self.brand = brand
+        self.model = model
+        self.year = year
+
+    def show_info(self):
+        print("Car:", self.brand, self.model + ",", self.year)
+
+
+car1 = Car("Volkswagen", "Golf", 2018)
+car2 = Car("BMW", "X5", 2022)
+
+car1.show_info()
+car2.show_info()
+
+
+class Game:
+    def __init__(self, name, genre, price):
+        self.name = name
+        self.genre = genre
+        self.price = price
+
+    def show_info(self):
+        print(self.name + ",", self.genre + ",", self.price, "EUR")
+
+    def change_price(self, new_price):
+        self.price = new_price
+
+
+game1 = Game("GTA V", "Action", 30)
+game2 = Game("Minecraft", "Sandbox", 20)
+
+game1.show_info()
+game2.show_info()
+
+game1.change_price(15)
+
+print("After price change:")
+game1.show_info()
+game2.show_info()
+
+
+class Product:
+    def __init__(self, name, price, quantity):
+        self.name = name
+        self.price = price
+        self.quantity = quantity
+        self.available = quantity > 0
+
+    def show_info(self):
+        print("Product:", self.name)
+        print("Price:", self.price, "EUR")
+        print("Quantity:", self.quantity)
+        print("Availability:", self.available)
+
+    def change_quantity(self, new_quantity):
+        self.quantity = new_quantity
+        self.available = new_quantity > 0
+
+
+p = Product("Laptop", 500, 5)
+p.show_info()
+
+p.change_quantity(0)
+print("After change in quantity:")
+p.show_info()
+
+p.change_quantity(10)
+print("After second change in quantity:")
+p.show_info()
