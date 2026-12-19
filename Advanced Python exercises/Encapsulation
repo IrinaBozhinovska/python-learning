@@ -1,0 +1,108 @@
+class Guest:
+    def __init__(self, name, surname, passport_number):
+        self.name = name
+        self.surname = surname
+        self.__passport_number = passport_number
+
+    def get_passport_number(self):
+        return self.__passport_number
+
+    def get_full_name(self):
+        return self.name + " " + self.surname
+
+    def show_info(self):
+        print("Guest:", self.get_full_name())
+
+
+class Room:
+    def __init__(self, room_number, room_type, price):
+        self.room_number = room_number
+        self.room_type = room_type
+        self.__price_per_night = price
+        self.is_available = True
+
+    def get_price(self):
+        return self.__price_per_night
+
+    def set_price(self, new_price):
+        if new_price > 0:
+            self.__price_per_night = new_price
+        else:
+            print("Invalid price!")
+
+    def show_info(self):
+        print("Room:", self.room_number)
+        print("Room type:", self.room_type)
+        print("Price per night:", self.__price_per_night, "MKD")
+
+
+class Reservation:
+    discount = 10
+
+    def __init__(self, guest, room, nights):
+        self.guest = guest
+        self.room = room
+        self.nights = nights
+        self.is_confirmed = False
+
+    @staticmethod
+    def calculate_discount(price, discount):
+        return price - price * discount / 100
+
+    def calculate_total(self):
+        total = self.room.get_price() * self.nights
+        if self.nights >= 7:
+            total = Reservation.calculate_discount(total, Reservation.discount)
+        return total
+
+    def confirm_reservation(self):
+        if self.is_confirmed:
+            print("Reservation is already confirmed!")
+        elif self.room.is_available and self.nights > 0:
+            self.room.is_available = False
+            self.is_confirmed = True
+            print("Reservation successfully confirmed!")
+        else:
+            print("Reservation can not be confirmed!")
+
+    def cancel_reservation(self):
+        if self.is_confirmed:
+            self.room.is_available = True
+            self.is_confirmed = False
+            print("Reservation cancelled.")
+        else:
+            print("Reservation is not confirmed!")
+
+    def show_info(self):
+        self.guest.show_info()
+        self.room.show_info()
+        print("Nights:", self.nights)
+        print("Subtotal:", self.room.get_price() * self.nights, "MKD")
+        if self.nights >= 7:
+            print("Discount:", Reservation.discount, "%")
+        print("Total:", self.calculate_total(), "MKD")
+
+
+g1 = Guest("Marko", "Petrov", "A1234567")
+g2 = Guest("Ana", "Ilieva", "B7654321")
+
+room1 = Room(205, "Double", 3000)
+room2 = Room(101, "Single", 2000)
+
+r1 = Reservation(g1, room1, 7)
+r2 = Reservation(g2, room1, 3)
+r3 = Reservation(g2, room2, 10)
+
+r1.show_info()
+r1.confirm_reservation()
+
+r2.confirm_reservation()
+
+r1.cancel_reservation()
+r2.confirm_reservation()
+
+r2.show_info()
+r3.show_info()
+
+room1.set_price(-500)
+print("Price:", room1.get_price())
