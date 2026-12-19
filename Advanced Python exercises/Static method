@@ -1,0 +1,89 @@
+class Customer:
+    def __init__(self, name, email, address):
+        self.name = name
+        self.email = email
+        self.address = address
+
+    def show_info(self):
+        print("Customer:", self.name)
+        print("Email:", self.email)
+        print("Address:", self.address)
+
+
+class Product:
+    def __init__(self, name, price, stock):
+        self.name = name
+        self.price = price
+        self.stock = stock
+
+    def is_available(self, quantity):
+        return self.stock >= quantity
+
+    def show_info(self):
+        print("Product:", self.name)
+        print("Price:", self.price, "MKD")
+        print("Stock:", self.stock)
+
+
+class Order:
+    delivery_price = 150
+
+    def __init__(self, customer, product, quantity):
+        self.customer = customer
+        self.product = product
+        self.quantity = quantity
+        self.is_confirmed = False
+
+    @staticmethod
+    def is_valid_quantity(quantity):
+        return quantity > 0
+
+    def calculate_total(self):
+        return self.product.price * self.quantity + Order.delivery_price
+
+    def confirm_order(self):
+        if self.is_confirmed:
+            print("Order is already confirmed!")
+        elif not Order.is_valid_quantity(self.quantity):
+            print("Invalid quantity!")
+        elif not self.product.is_available(self.quantity):
+            print("Not enough stock!")
+        else:
+            self.product.stock -= self.quantity
+            self.is_confirmed = True
+            print("Order successfully confirmed!")
+
+    def show_info(self):
+        print("Customer:", self.customer.name)
+        print("Product:", self.product.name)
+        print("Price:", self.product.price, "MKD")
+        print("Quantity:", self.quantity)
+        print("Delivery:", Order.delivery_price, "MKD")
+        print("Total:", self.calculate_total(), "MKD")
+
+
+c1 = Customer("Stefan", "stefan@example.com", "Skopje")
+c2 = Customer("Ana", "ana@example.com", "Bitola")
+
+p1 = Product("Keyboard", 2000, 10)
+p2 = Product("Mouse", 800, 5)
+
+o1 = Order(c1, p1, 2)
+o2 = Order(c2, p2, 3)
+
+o1.show_info()
+o1.confirm_order()
+print("Remaining stock:", p1.stock)
+
+o1.confirm_order()
+
+o3 = Order(c2, p2, 50)
+o3.confirm_order()
+
+o4 = Order(c1, p1, -3)
+o4.confirm_order()
+
+Order.delivery_price = 200
+
+print("Order 1 total:", o1.calculate_total(), "MKD")
+print("Order 2 total:", o2.calculate_total(), "MKD")
