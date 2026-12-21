@@ -1,0 +1,62 @@
+class Employee:
+    def __init__(self, name, position, salary):
+        self.name = name
+        self._position = position   # protected
+        self.__salary = salary      # private
+
+    def display_info(self):
+        print("Name:", self.name)
+        print("Position:", self._position)
+
+    def calculate_salary(self):
+        return self.__salary
+
+
+class Developer(Employee):
+    def __init__(self, name, position, salary, programming_language, bonus):
+        super().__init__(name, position, salary)
+        self.programming_language = programming_language
+        self.__bonus = bonus   # private
+
+
+    def display_info(self):
+        super().display_info()
+        print("Programming language:", self.programming_language)
+
+
+    def calculate_salary(self):
+        return super().calculate_salary() + self.__bonus
+
+
+class Manager(Employee):
+    def __init__(self, name, position, salary, department, number_of_employees):
+        super().__init__(name, position, salary)
+        self.department = department
+        self.number_of_employees = number_of_employees
+
+
+    def display_info(self):
+        super().display_info()
+        print("Department:", self.department)
+        print("Number of employees:", self.number_of_employees)
+
+
+    def calculate_salary(self):
+        return super().calculate_salary() + 1000 * self.number_of_employees
+
+
+
+employee1 = Employee("Stefan", "Employee", 40000)
+developer1 = Developer("Marko", "Developer", 30000, "Python", 5000)
+manager1 = Manager("Ana", "Manager", 80000, "IT", 10)
+
+employee1.display_info()
+print("Total salary:", employee1.calculate_salary(), "MKD")
+
+print()
+developer1.display_info()
+print("Total salary:", developer1.calculate_salary(), "MKD")
+
+print()
+manager1.display_info()
+print("Total salary:", manager1.calculate_salary(), "MKD")
